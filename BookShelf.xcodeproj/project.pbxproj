@@ -6,6 +6,16 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		9F71F87E2EE71E66006CE6AC /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F87D2EE71E66006CE6AC /* FirebaseAnalytics */; };
+		9F71F8802EE71E66006CE6AC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F87F2EE71E66006CE6AC /* FirebaseAuth */; };
+		9F71F8822EE71E66006CE6AC /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F8812EE71E66006CE6AC /* FirebaseCore */; };
+		9F71F8842EE71E66006CE6AC /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F8832EE71E66006CE6AC /* FirebaseCrashlytics */; };
+		9F71F8862EE71E66006CE6AC /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F8852EE71E66006CE6AC /* FirebaseFirestore */; };
+		9F71F8882EE71E66006CE6AC /* FirebaseInstallations in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F8872EE71E66006CE6AC /* FirebaseInstallations */; };
+		9F71F88A2EE71E66006CE6AC /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F8892EE71E66006CE6AC /* FirebaseMessaging */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		9F71F8402EE70F03006CE6AC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +62,13 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9F71F87E2EE71E66006CE6AC /* FirebaseAnalytics in Frameworks */,
+				9F71F8842EE71E66006CE6AC /* FirebaseCrashlytics in Frameworks */,
+				9F71F88A2EE71E66006CE6AC /* FirebaseMessaging in Frameworks */,
+				9F71F8822EE71E66006CE6AC /* FirebaseCore in Frameworks */,
+				9F71F8882EE71E66006CE6AC /* FirebaseInstallations in Frameworks */,
+				9F71F8862EE71E66006CE6AC /* FirebaseFirestore in Frameworks */,
+				9F71F8802EE71E66006CE6AC /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +129,13 @@
 			);
 			name = BookShelf;
 			packageProductDependencies = (
+				9F71F87D2EE71E66006CE6AC /* FirebaseAnalytics */,
+				9F71F87F2EE71E66006CE6AC /* FirebaseAuth */,
+				9F71F8812EE71E66006CE6AC /* FirebaseCore */,
+				9F71F8832EE71E66006CE6AC /* FirebaseCrashlytics */,
+				9F71F8852EE71E66006CE6AC /* FirebaseFirestore */,
+				9F71F8872EE71E66006CE6AC /* FirebaseInstallations */,
+				9F71F8892EE71E66006CE6AC /* FirebaseMessaging */,
 			);
 			productName = BookShelf;
 			productReference = 9F71F82D2EE70F01006CE6AC /* BookShelf.app */;
@@ -195,6 +219,9 @@
 			);
 			mainGroup = 9F71F8242EE70F01006CE6AC;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9F71F82E2EE70F01006CE6AC /* Products */;
 			projectDirPath = "";
@@ -395,6 +422,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4729C6K6U8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -426,6 +454,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4729C6K6U8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -570,6 +599,55 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9F71F87D2EE71E66006CE6AC /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		9F71F87F2EE71E66006CE6AC /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		9F71F8812EE71E66006CE6AC /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		9F71F8832EE71E66006CE6AC /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		9F71F8852EE71E66006CE6AC /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		9F71F8872EE71E66006CE6AC /* FirebaseInstallations */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseInstallations;
+		};
+		9F71F8892EE71E66006CE6AC /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 9F71F8252EE70F01006CE6AC /* Project object */;
 }

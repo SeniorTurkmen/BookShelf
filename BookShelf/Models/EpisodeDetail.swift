@@ -1,0 +1,75 @@
+import Foundation
+
+struct EpisodeDetail: Codable, Identifiable {
+    let airDate: String?
+    let episodeNumber: Int?
+    let id: Int
+    let name: String?
+    let overview: String?
+    let productionCode: String?
+    let runtime: Int?
+    let seasonNumber: Int?
+    let stillPath: String?
+    let voteAverage: Double?
+    let voteCount: Int?
+    
+    // Additional fields often in detailed response
+    let guestStars: [CastMember]?
+    let crew: [CrewMember]?
+    
+    var stillURL: URL? {
+        guard let path = stillPath else { return nil }
+        return URL(string: "https://image.tmdb.org/t/p/original\(path)")
+    }
+    
+    enum CodingKeys: String, CodingKey {
+        case airDate = "air_date"
+        case episodeNumber = "episode_number"
+        case id
+        case name
+        case overview
+        case productionCode = "production_code"
+        case runtime
+        case seasonNumber = "season_number"
+        case stillPath = "still_path"
+        case voteAverage = "vote_average"
+        case voteCount = "vote_count"
+        case guestStars = "guest_stars"
+        case crew
+    }
+}
+
+struct CastMember: Codable, Identifiable {
+    let id: Int
+    let name: String?
+    let character: String?
+    let profilePath: String?
+    
+    var profileURL: URL? {
+        guard let path = profilePath else { return nil }
+        return URL(string: "https://image.tmdb.org/t/p/w200\(path)")
+    }
+    
+    enum CodingKeys: String, CodingKey {
+        case id, name, character
+        case profilePath = "profile_path"
+    }
+}
+
+struct CrewMember: Codable, Identifiable {
+    let id: Int
+    let name: String?
+    let job: String?
+    let department: String?
+    let profilePath: String?
+    
+    var profileURL: URL? {
+        guard let path = profilePath else { return nil }
+        return URL(string: "https://image.tmdb.org/t/p/w200\(path)")
+    }
+    
+    enum CodingKeys: String, CodingKey {
+        case id, name, job, department
+        case profilePath = "profile_path"
+    }
+}
