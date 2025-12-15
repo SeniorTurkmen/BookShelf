@@ -69,7 +69,7 @@ struct BookDashboardView: View {
                 }
             }
             .navigationTitle("BookShelf")
-            .searchable(text: $viewModel.searchText, prompt: "Search books...")
+            .searchable(text: $viewModel.searchText, placement: .toolbar, prompt: "Search books...")
             .onSubmit(of: .search) {
                 Task {
                     await viewModel.performSearch()

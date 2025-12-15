@@ -58,7 +58,7 @@ struct MovieDashboardView: View {
                 }
             }
             .navigationTitle("Movies")
-            .searchable(text: $viewModel.searchText, prompt: "Search movies...")
+            .searchable(text: $viewModel.searchText,placement: .toolbar, prompt: "Search movies...")
             .onSubmit(of: .search) {
                 Task {
                     await viewModel.performSearch(reset: true)

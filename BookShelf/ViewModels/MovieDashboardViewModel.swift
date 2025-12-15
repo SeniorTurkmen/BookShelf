@@ -39,8 +39,19 @@ class MovieDashboardViewModel {
                 if uniqueMovies.isEmpty {
                     canLoadMore = false
                 } else {
-                    self.movies.append(contentsOf: uniqueMovies)
+                // Filter out duplicates that are already in the list
+                let existingIDs = Set(self.movies.compactMap { $0.id })
+                let newUniqueMovies = uniqueMovies.filter { movie in
+                    guard let id = movie.id else { return false }
+                    return !existingIDs.contains(id)
+                }
+                
+                if newUniqueMovies.isEmpty {
                     self.currentPage += 1
+                } else {
+                    self.movies.append(contentsOf: newUniqueMovies)
+                    self.currentPage += 1
+                }
                 }
             }
         } catch {
@@ -72,8 +83,19 @@ class MovieDashboardViewModel {
                  if uniqueMovies.isEmpty {
                      canLoadMore = false
                  } else {
-                     self.movies.append(contentsOf: uniqueMovies)
-                     self.currentPage += 1
+                     // Filter out duplicates that are already in the list
+                     let existingIDs = Set(self.movies.compactMap { $0.id })
+                     let newUniqueMovies = uniqueMovies.filter { movie in
+                         guard let id = movie.id else { return false }
+                         return !existingIDs.contains(id)
+                     }
+                     
+                     if newUniqueMovies.isEmpty {
+                         self.currentPage += 1
+                     } else {
+                         self.movies.append(contentsOf: newUniqueMovies)
+                         self.currentPage += 1
+                     }
                  }
              }
         } catch {

@@ -38,8 +38,23 @@ class TVDashboardViewModel {
                 if uniqueSeries.isEmpty {
                     canLoadMore = false
                 } else {
-                    self.tvSeries.append(contentsOf: uniqueSeries)
+                // Filter out duplicates that are already in the list
+                let existingIDs = Set(self.tvSeries.compactMap { $0.id })
+                let newUniqueSeries = uniqueSeries.filter { series in
+                    guard let id = series.id else { return false }
+                    return !existingIDs.contains(id)
+                }
+                
+                if newUniqueSeries.isEmpty {
+                    // If we filtered everything out, maybe just stop loading more to prevent infinite loops of fetching duplicates
+                    // Or keep trying next page? For now, let's append what we have.
+                    // Actually if we receive data but it's all duplicates, we effectively have nothing new to show.
+                    // But we should increment page to try getting new data next time.
                     self.currentPage += 1
+                } else {
+                    self.tvSeries.append(contentsOf: newUniqueSeries)
+                    self.currentPage += 1
+                }
                 }
             }
         } catch {
@@ -70,8 +85,19 @@ class TVDashboardViewModel {
                  if uniqueSeries.isEmpty {
                      canLoadMore = false
                  } else {
-                     self.tvSeries.append(contentsOf: uniqueSeries)
-                     self.currentPage += 1
+                     // Filter out duplicates that are already in the list
+                     let existingIDs = Set(self.tvSeries.compactMap { $0.id })
+                     let newUniqueSeries = uniqueSeries.filter { series in
+                         guard let id = series.id else { return false }
+                         return !existingIDs.contains(id)
+                     }
+                     
+                     if newUniqueSeries.isEmpty {
+                         self.currentPage += 1
+                     } else {
+                         self.tvSeries.append(contentsOf: newUniqueSeries)
+                         self.currentPage += 1
+                     }
                  }
              }
         } catch {

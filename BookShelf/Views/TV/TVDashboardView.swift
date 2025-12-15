@@ -58,7 +58,7 @@ struct TVDashboardView: View {
                 }
             }
             .navigationTitle("TV Series")
-            .searchable(text: $viewModel.searchText, prompt: "Search TV Series...")
+            .searchable(text: $viewModel.searchText, placement: .toolbar, prompt: "Search TV Series...")
             .onSubmit(of: .search) {
                 Task {
                     await viewModel.performSearch(reset: true)
