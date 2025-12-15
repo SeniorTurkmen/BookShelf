@@ -73,7 +73,7 @@ struct ProfileView: View {
                     }
                     .buttonStyle(.glassProminent)
                     .controlSize(.large)
-                    .tint(.red)
+                    .tint(.red.opacity(0.7))
                     .padding(.horizontal)
                 }
                 .padding(.horizontal)

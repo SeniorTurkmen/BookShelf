@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9F36BC052EEC60A60079CC67 /* ConfidentialKit in Frameworks */ = {isa = PBXBuildFile; productRef = 9F36BC042EEC60A60079CC67 /* ConfidentialKit */; };
 		9F71F87E2EE71E66006CE6AC /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F87D2EE71E66006CE6AC /* FirebaseAnalytics */; };
 		9F71F8802EE71E66006CE6AC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F87F2EE71E66006CE6AC /* FirebaseAuth */; };
 		9F71F8822EE71E66006CE6AC /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9F71F8812EE71E66006CE6AC /* FirebaseCore */; };
@@ -69,6 +70,7 @@
 				9F71F8882EE71E66006CE6AC /* FirebaseInstallations in Frameworks */,
 				9F71F8862EE71E66006CE6AC /* FirebaseFirestore in Frameworks */,
 				9F71F8802EE71E66006CE6AC /* FirebaseAuth in Frameworks */,
+				9F36BC052EEC60A60079CC67 /* ConfidentialKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -123,6 +125,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				9F36BC082EEC61130079CC67 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				9F71F82F2EE70F01006CE6AC /* BookShelf */,
@@ -136,6 +139,7 @@
 				9F71F8852EE71E66006CE6AC /* FirebaseFirestore */,
 				9F71F8872EE71E66006CE6AC /* FirebaseInstallations */,
 				9F71F8892EE71E66006CE6AC /* FirebaseMessaging */,
+				9F36BC042EEC60A60079CC67 /* ConfidentialKit */,
 			);
 			productName = BookShelf;
 			productReference = 9F71F82D2EE70F01006CE6AC /* BookShelf.app */;
@@ -221,6 +225,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				9F36BC032EEC60A60079CC67 /* XCRemoteSwiftPackageReference "swift-confidential" */,
+				9F36BC062EEC60ED0079CC67 /* XCRemoteSwiftPackageReference "swift-confidential-plugin" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 9F71F82E2EE70F01006CE6AC /* Products */;
@@ -283,6 +289,10 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		9F36BC082EEC61130079CC67 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 9F36BC072EEC61130079CC67 /* Confidential */;
+		};
 		9F71F8412EE70F03006CE6AC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 9F71F82C2EE70F01006CE6AC /* BookShelf */;
@@ -601,6 +611,22 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		9F36BC032EEC60A60079CC67 /* XCRemoteSwiftPackageReference "swift-confidential" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/securevale/swift-confidential.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.5.0;
+			};
+		};
+		9F36BC062EEC60ED0079CC67 /* XCRemoteSwiftPackageReference "swift-confidential-plugin" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/securevale/swift-confidential-plugin.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.5.0;
+			};
+		};
 		9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
@@ -612,6 +638,16 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		9F36BC042EEC60A60079CC67 /* ConfidentialKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F36BC032EEC60A60079CC67 /* XCRemoteSwiftPackageReference "swift-confidential" */;
+			productName = ConfidentialKit;
+		};
+		9F36BC072EEC61130079CC67 /* Confidential */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9F36BC062EEC60ED0079CC67 /* XCRemoteSwiftPackageReference "swift-confidential-plugin" */;
+			productName = "plugin:Confidential";
+		};
 		9F71F87D2EE71E66006CE6AC /* FirebaseAnalytics */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 9F71F87C2EE71E66006CE6AC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;

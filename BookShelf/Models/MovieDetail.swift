@@ -25,12 +25,12 @@ struct MovieDetail: Identifiable, Codable, Equatable {
     // Computed Properties
     var posterURL: URL? {
         guard let path = posterPath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/w500\(path)")
+        return URL(string: "\(Configuration.imageBaseURL)\(Configuration.posterSize)\(path)")
     }
     
     var backdropURL: URL? {
         guard let path = backdropPath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/original\(path)")
+        return URL(string: "\(Configuration.imageBaseURL)original\(path)")
     }
     
     enum CodingKeys: String, CodingKey {
@@ -87,7 +87,7 @@ struct ImageInfo: Codable, Equatable {
     
     var url: URL? {
         guard let filePath = filePath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/w500\(filePath)")
+        return URL(string: "\(Configuration.imageBaseURL)\(Configuration.backdropSize)\(filePath)")
     }
 }
 

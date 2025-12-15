@@ -13,7 +13,7 @@ struct SeasonDetail: Codable, Identifiable {
 
     var posterURL: URL? {
         guard let path = posterPath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/w500\(path)")
+        return URL(string: "\(Configuration.imageBaseURL)\(Configuration.posterSize)\(path)")
     }
 
     enum CodingKeys: String, CodingKey {
@@ -45,7 +45,7 @@ struct Episode: Codable, Identifiable, Equatable {
     
     var stillURL: URL? {
         guard let path = stillPath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/w500\(path)")
+        return URL(string: "\(Configuration.imageBaseURL)\(Configuration.backdropSize)\(path)")
     }
 
     enum CodingKeys: String, CodingKey {

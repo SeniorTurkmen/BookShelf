@@ -63,7 +63,7 @@ struct BookDetailView: View {
                             set: { viewModel.updateReadingStatus($0) }
                         )) {
                             ForEach(Book.ReadingStatus.allCases) { status in
-                                Text(status.rawValue).tag(status)
+                                Text(LocalizedStringKey(status.rawValue)).tag(status)
                             }
                         }
                         .pickerStyle(.segmented)

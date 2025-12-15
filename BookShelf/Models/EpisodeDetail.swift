@@ -19,7 +19,7 @@ struct EpisodeDetail: Codable, Identifiable {
     
     var stillURL: URL? {
         guard let path = stillPath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/original\(path)")
+        return URL(string: "\(Configuration.imageBaseURL)original\(path)")
     }
     
     enum CodingKeys: String, CodingKey {
@@ -47,7 +47,7 @@ struct CastMember: Codable, Identifiable {
     
     var profileURL: URL? {
         guard let path = profilePath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/w200\(path)")
+        return URL(string: "\(Configuration.imageBaseURL)w200\(path)")
     }
     
     enum CodingKeys: String, CodingKey {
@@ -65,7 +65,7 @@ struct CrewMember: Codable, Identifiable {
     
     var profileURL: URL? {
         guard let path = profilePath else { return nil }
-        return URL(string: "https://image.tmdb.org/t/p/w200\(path)")
+        return URL(string: "\(Configuration.imageBaseURL)w200\(path)")
     }
     
     enum CodingKeys: String, CodingKey {
