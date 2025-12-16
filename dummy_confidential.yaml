@@ -6,3 +6,5 @@ defaultNamespace: create Secrets
 secrets:
   - name: apiKey
     value: *****
+  - name: googleApi
+    value: *****
