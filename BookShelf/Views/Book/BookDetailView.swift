@@ -2,6 +2,8 @@ import SwiftUI
 
 struct BookDetailView: View {
     @State private var viewModel: BookDetailViewModel
+    @Environment(LoaderManager.self) var loaderManager
+
     
     init(book: Book) {
         _viewModel = State(wrappedValue: BookDetailViewModel(book: book))
@@ -59,10 +61,10 @@ struct BookDetailView: View {
                     VStack(spacing: 24) {
                         // Status Picker
                         Picker("Status", selection: Binding(
-                            get: { viewModel.book.readingStatus },
+                            get: { viewModel.book.meta!.readingStatus},
                             set: { viewModel.updateReadingStatus($0) }
                         )) {
-                            ForEach(Book.ReadingStatus.allCases) { status in
+                            ForEach(BookUserMeta.ReadingStatus.allCases) { status in
                                 Text(LocalizedStringKey(status.rawValue)).tag(status)
                             }
                         }
@@ -72,9 +74,9 @@ struct BookDetailView: View {
                         // Rating
                         HStack(spacing: 8) {
                             ForEach(1...5, id: \.self) { star in
-                                Image(systemName: star <= viewModel.book.rating ? "star.fill" : "star")
+                                Image(systemName: star <= viewModel.book.meta!.rating ? "star.fill" : "star")
                                     .font(.title2)
-                                    .foregroundStyle(star <= viewModel.book.rating ? .yellow : .white.opacity(0.5))
+                                    .foregroundStyle(star <= viewModel.book.meta!.rating ? .yellow : .white.opacity(0.5))
                                     .onTapGesture {
                                         withAnimation {
                                             viewModel.updateRating(star)
@@ -91,13 +93,13 @@ struct BookDetailView: View {
                                         .font(.caption)
                                         .foregroundStyle(.white.opacity(0.7))
                                     Spacer()
-                                    Text("\(viewModel.book.currentPage) / \(totalPages)")
+                                    Text("\(viewModel.book.meta!.currentPage) / \(totalPages)")
                                         .font(.caption)
                                         .foregroundStyle(.white)
                                 }
                                 
                                 Slider(value: Binding(
-                                    get: { Double(viewModel.book.currentPage) },
+                                    get: { Double(viewModel.book.meta!.currentPage) },
                                     set: { viewModel.updatePage(Int($0)) }
                                 ), in: 0...Double(totalPages))
                                 .tint(.white)
@@ -134,6 +136,15 @@ struct BookDetailView: View {
         .navigationTitle(viewModel.book.title)
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaPadding()
+        .task {
+            Task{
+                await loaderManager.perform {
+                    await viewModel.loadResource()
+                }
+                
+            }
+           
+        }
     }
 }
 
@@ -141,13 +152,21 @@ struct BookDetailView: View {
     NavigationView {
         BookDetailView(book: Book(
             id: "1",
+            selfLink:  "https://books.google.com/books?id=mock",
             volumeInfo: .init(
                 title: "The Great Gatsby",
+                subtitle: "The American Dream Comes to Life",
                 authors: ["F. Scott Fitzgerald"],
+                publisher: "Scribner",
+                publishedDate: "1925-04-10",
                 description: "A classic novel set in the Roaring Twenties.",
                 pageCount: 180,
-                imageLinks: .init(thumbnail: "https://books.google.com/books/content?id=mock&printsec=frontcover&img=1&zoom=1&source=gbs_api")
-            )
-        ))
+                categories: ["Fiction"],
+                imageLinks: .init(smallThumbnail: "",thumbnail: "https://books.google.com/books/content?id=mock&printsec=frontcover&img=1&zoom=1&source=gbs_api"),
+                language: "en",
+                previewLink: "https://books.google.com/books?id=mock"
+            ),
+            meta: nil
+        )).environment(LoaderManager())
     }
 }

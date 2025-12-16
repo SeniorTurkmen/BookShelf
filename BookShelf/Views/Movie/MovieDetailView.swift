@@ -4,6 +4,7 @@ struct MovieDetailView: View {
     let movieId: Int
     @State private var viewModel = MovieDetailViewModel()
     @Environment(\.dismiss) private var dismiss
+    @Environment(LoaderManager.self) var loaderManager
 
     var body: some View {
         ZStack {
@@ -58,6 +59,24 @@ struct MovieDetailView: View {
 
                         // MARK: Key Info Card (Rating, Runtime, Date, Genres)
                         VStack {
+                            
+                            // User Rating / Watch Status (Added UI)
+                            if let meta = movie.meta {
+                                HStack {
+                                    Picker("Status", selection: Binding(
+                                        get: { meta.watchStatus },
+                                        set: { viewModel.updateWatchStatus($0) }
+                                    )) {
+                                        ForEach(MovieUserMeta.WatchStatus.allCases) { status in
+                                            Text(status.rawValue).tag(status)
+                                        }
+                                    }
+                                    .pickerStyle(.segmented)
+                                }
+                                .padding(.horizontal)
+                                .padding(.top, 10)
+                            }
+                            
                             HStack(alignment: .center) {
                             
                                 // Runtime
@@ -254,11 +273,28 @@ struct MovieDetailView: View {
                 }
             }
         }
-        .navigationTitle("")  // Hide default title as we have a custom one
+        .navigationTitle(viewModel.movieDetail?.title ?? "")  // Hide default title as we have a custom one
         .navigationBarTitleDisplayMode(.automatic)
         //        .safeAreaPadding() // This might double pad with ScrollView, verify visual
         .task {
-            await viewModel.loadMovieDetail(id: movieId)
+            Task {
+                await viewModel.loadMovieDetail(id: movieId)
+                // loadResource is called inside loadMovieDetail, but we might want to wrap in loaderManager if we separate them.
+                // However, viewModel.loadMovieDetail calls loadResource internally now?
+                // Let's check ViewModel.
+                // In MovieDetailViewModel I added `await loadResource()` inside `loadMovieDetail`.
+                // But the user's Book pattern was `await loaderManager.perform { await viewModel.loadResource() }`.
+                // In BookDetailViewModel, the user separates `loadResource`.
+                // But `BookDetailView` init takes a `Book`. `MovieDetailView` takes an `ID`.
+                // `MovieDetailView` must fetch the Movie first (API) then Remote.
+                // So my ViewModel `loadMovieDetail` handles both.
+                // If I want to use LoaderManager, I should wrap the whole call?
+                // `loaderManager.perform` likely handles UI loading state.
+                // I will wrap the ViewModel call.
+                await loaderManager.perform {
+                     await viewModel.loadMovieDetail(id: movieId)
+                }
+            }
         }
     }
 }

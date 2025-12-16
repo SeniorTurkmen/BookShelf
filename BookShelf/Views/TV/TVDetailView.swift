@@ -4,6 +4,7 @@ struct TVDetailView: View {
     let tvId: Int
     @State private var viewModel = TVDetailViewModel()
     @Environment(\.dismiss) private var dismiss
+    @Environment(LoaderManager.self) var loaderManager
 
     var body: some View {
         ZStack {
@@ -58,6 +59,24 @@ struct TVDetailView: View {
 
                         // MARK: Key Info Card (Rating, Seasons, Date, Genres)
                         VStack {
+                            
+                             // User Watch Status (Added UI)
+                            if let meta = tvShow.meta {
+                                HStack {
+                                    Picker("Status", selection: Binding(
+                                        get: { meta.watchStatus },
+                                        set: { viewModel.updateWatchStatus($0) }
+                                    )) {
+                                        ForEach(TVUserMeta.WatchStatus.allCases) { status in
+                                            Text(status.rawValue).tag(status)
+                                        }
+                                    }
+                                    .pickerStyle(.segmented)
+                                }
+                                .padding(.horizontal)
+                                .padding(.top, 10)
+                            }
+                            
                             HStack(alignment: .center) {
                             
                                 // Seasons/Episodes
@@ -307,7 +326,11 @@ struct TVDetailView: View {
         .navigationTitle(viewModel.tvDetail?.name ?? "Show Details")
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            await viewModel.loadTVDetail(id: tvId)
+            Task {
+                await loaderManager.perform {
+                    await viewModel.loadTVDetail(id: tvId)
+                }
+            }
         }
     }
 }

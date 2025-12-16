@@ -693,6 +693,39 @@
         }
       }
     },
+    "Watched" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzledim"
+          }
+        }
+      }
+    },
+    "Watching" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzliyorum"
+          }
+        }
+      }
+    },
+    "Watchlist" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "İzleme Listesi"
+          }
+        }
+      }
+    },
     "Welcome Back" : {
 
     },

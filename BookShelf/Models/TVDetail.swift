@@ -16,7 +16,8 @@ struct TVDetail: Identifiable, Codable, Equatable {
     let numberOfSeasons: Int?
     let seasons: [Season]?
     let genres: [Genre]?
-    
+    var meta: TVUserMeta?
+
     // Nested Responses
     let videos: VideoResponse?
     let images: ImageResponse?
@@ -36,7 +37,7 @@ struct TVDetail: Identifiable, Codable, Equatable {
     }
     
     enum CodingKeys: String, CodingKey {
-        case id, name, overview, status, tagline, genres, videos, images, recommendations, similar, reviews, seasons
+        case id, name, overview, status, tagline, genres, videos, images, recommendations, similar, reviews, seasons, meta
         case originalName = "original_name"
         case firstAirDate = "first_air_date"
         case posterPath = "poster_path"

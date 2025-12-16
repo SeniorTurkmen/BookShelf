@@ -14,6 +14,7 @@ struct MovieDetail: Identifiable, Codable, Equatable {
     let status: String?
     let tagline: String?
     let genres: [Genre]?
+    var meta: MovieUserMeta?
     
     // Nested Responses
     let videos: VideoResponse?
@@ -34,7 +35,7 @@ struct MovieDetail: Identifiable, Codable, Equatable {
     }
     
     enum CodingKeys: String, CodingKey {
-        case id, title, overview, status, tagline, genres, videos, images, recommendations, similar, reviews
+        case id, title, overview, status, tagline, genres, videos, images, recommendations, similar, reviews, meta
         case originalTitle = "original_title"
         case releaseDate = "release_date"
         case posterPath = "poster_path"

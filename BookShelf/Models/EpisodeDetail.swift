@@ -1,6 +1,6 @@
 import Foundation
 
-struct EpisodeDetail: Codable, Identifiable {
+struct EpisodeDetail: Codable, Identifiable, Equatable {
     let airDate: String?
     let episodeNumber: Int?
     let id: Int
@@ -39,7 +39,7 @@ struct EpisodeDetail: Codable, Identifiable {
     }
 }
 
-struct CastMember: Codable, Identifiable {
+struct CastMember: Codable, Identifiable, Equatable {
     let id: Int
     let name: String?
     let character: String?
@@ -56,7 +56,7 @@ struct CastMember: Codable, Identifiable {
     }
 }
 
-struct CrewMember: Codable, Identifiable {
+struct CrewMember: Codable, Identifiable, Equatable {
     let id: Int
     let name: String?
     let job: String?

@@ -5,7 +5,7 @@ struct Movie: Identifiable, Codable, Equatable {
     let title: String?
     let originalTitle: String?
     let overview: String?
-    let releaseDate: String?
+    let releaseDate: String? // TMDB uses release_date
     let posterPath: String?
     let backdropPath: String?
     let voteAverage: Double?
@@ -14,12 +14,16 @@ struct Movie: Identifiable, Codable, Equatable {
     let adult: Bool?
     let video: Bool?
     let genreIds: [Int]?
+    let runtime: Int? // Added
+    let genres: [Genre]? // Added (Full detail might include genres object)
+    
+    // Nested structs if needed for Genres
+    struct Genre: Codable, Equatable, Identifiable {
+        let id: Int
+        let name: String
+    }
     
     // Identifiable Conformance safely
-    // If ID is missing, we can't reliably use it for ForEach without filtering.
-    // However, we return 'id ?? 0' or similar for the property wrapper if needed, 
-    // but best to just use the optional.
-    // SwiftUI Identifiable 'id' can be optional? No, it must be Hashable. Int? is Hashable.
     
     // Computed Properties for URLs
     var posterURL: URL? {
@@ -46,5 +50,7 @@ struct Movie: Identifiable, Codable, Equatable {
         case adult
         case video
         case genreIds = "genre_ids"
+        case runtime
+        case genres
     }
 }

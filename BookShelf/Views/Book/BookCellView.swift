@@ -60,15 +60,23 @@ struct BookCellView: View {
         LinearGradient(colors: [.indigo, .cyan], startPoint: .top, endPoint: .bottom)
             .ignoresSafeArea()
         
-        let sampleBook = Book(
+        let sampleBook:Book = .init(
             id: "1",
+            selfLink:  "https://books.google.com/books?id=mock",
             volumeInfo: .init(
                 title: "The Great Gatsby",
+                subtitle: "The American Dream Comes to Life",
                 authors: ["F. Scott Fitzgerald"],
-                description: "A classic novel.",
+                publisher: "Scribner",
+                publishedDate: "1925-04-10",
+                description: "A classic novel set in the Roaring Twenties.",
                 pageCount: 180,
-                imageLinks: .init(thumbnail: "https://books.google.com/books/content?id=mock&printsec=frontcover&img=1&zoom=1&source=gbs_api")
-            )
+                categories: ["Fiction"],
+                imageLinks: .init(smallThumbnail: "",thumbnail: "https://books.google.com/books/content?id=mock&printsec=frontcover&img=1&zoom=1&source=gbs_api"),
+                language: "en",
+                previewLink: "https://books.google.com/books?id=mock",
+            ),
+            meta: nil
         )
         
         BookCellView(book: sampleBook)

@@ -30,6 +30,10 @@ enum Configuration {
         
     }
     
+    static var googleApiKey: String {
+        return Secrets.$googleApi
+    }
+    
     static var imageBaseURL: String {
         // Note: https is usually stripped by xcconfig parsing if not careful with slashes,
         // so we use simple variable or handle it.

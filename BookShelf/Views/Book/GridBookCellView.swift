@@ -61,15 +61,23 @@ struct GridBookCellView: View {
         LinearGradient(colors: [.black, .gray], startPoint: .top, endPoint: .bottom)
             .ignoresSafeArea()
         
-        GridBookCellView(book: Book(
+        GridBookCellView(book: .init(
             id: "1",
+            selfLink:  "https://books.google.com/books?id=mock",
             volumeInfo: .init(
-                title: "The Design of Everyday Things",
-                authors: ["Don Norman"],
-                description: "Design book",
-                pageCount: 300,
-                imageLinks: .init(thumbnail: "https://books.google.com/books/content?id=mock&printsec=frontcover&img=1&zoom=1&source=gbs_api")
-            )
+                title: "The Great Gatsby",
+                subtitle: "The American Dream Comes to Life",
+                authors: ["F. Scott Fitzgerald"],
+                publisher: "Scribner",
+                publishedDate: "1925-04-10",
+                description: "A classic novel set in the Roaring Twenties.",
+                pageCount: 180,
+                categories: ["Fiction"],
+                imageLinks: .init(smallThumbnail: "",thumbnail: "https://books.google.com/books/content?id=mock&printsec=frontcover&img=1&zoom=1&source=gbs_api"),
+                language: "en",
+                previewLink: "https://books.google.com/books?id=mock"
+            ),
+            meta: nil
         ))
         .padding(50)
     }

@@ -1,6 +1,6 @@
 import Foundation
 
-struct SeasonDetail: Codable, Identifiable {
+struct SeasonDetail: Codable, Identifiable, Equatable {
     let _id: String?
     let airDate: String?
     let episodes: [Episode]?
@@ -10,7 +10,7 @@ struct SeasonDetail: Codable, Identifiable {
     let posterPath: String?
     let seasonNumber: Int?
     let voteAverage: Double?
-
+    
     var posterURL: URL? {
         guard let path = posterPath else { return nil }
         return URL(string: "\(Configuration.imageBaseURL)\(Configuration.posterSize)\(path)")
@@ -47,6 +47,10 @@ struct Episode: Codable, Identifiable, Equatable {
         guard let path = stillPath else { return nil }
         return URL(string: "\(Configuration.imageBaseURL)\(Configuration.backdropSize)\(path)")
     }
+    
+    // Additional properties like 'crew' or 'guest_stars' might be here in full detail, 
+    // but often SeasonDetail -> Episode list is lighter than EpisodeDetail.
+    // Keeping it strict to what's usually in SeasonDetail response.
 
     enum CodingKeys: String, CodingKey {
         case airDate = "air_date"
