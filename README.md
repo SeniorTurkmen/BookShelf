@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="docs/icon.png" width="128" />
+</div>
+
 # BookShelf 📚🎬
 
 BookShelf is a modern, native iOS application for tracking your personal media consumption. It allows users to discover, track, and rate Books, Movies, and TV Series in a unified, beautifully designed interface.
@@ -19,7 +23,7 @@ BookShelf is a modern, native iOS application for tracking your personal media c
 
 | Demo Video |
 |:---:|
-| <img src="docs/movies_series.gif" width="250"> |
+| <img src="docs/presentation.gif" width="250"> |
 
 ## 🛠 Tech Stack
 
