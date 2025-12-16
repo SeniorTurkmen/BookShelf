@@ -44,7 +44,7 @@ BookShelf is a modern, native iOS application for tracking your personal media c
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/BookShelf.git
+git clone https://github.com/SeniorTurkmen/BookShelf.git
 cd BookShelf
 ```
 
@@ -68,9 +68,11 @@ This project uses a combination of `Config.xcconfig` and `ConfidentialKit` (via 
     ```
 3.  Open `confidential.yaml` and fill in your API keys:
     ```yaml
-    production:
-      apiKey: "YOUR_TMDB_API_KEY"
-      googleApi: "YOUR_GOOGLE_BOOKS_API_KEY"
+    secrets:
+        - name: apiKey
+            value: *****
+        - name: googleApi
+            value: *****
     ```
 
 #### B. Xcode Configuration (Environment Variables)
