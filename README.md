@@ -11,6 +11,16 @@ BookShelf is a modern, native iOS application for tracking your personal media c
 *   **Modern UI**: Built with **SwiftUI**, featuring a distinct "Glassmorphism" aesthetic, liquid backgrounds, and smooth animations.
 *   **Localization**: Fully localized for **English** and **Turkish**.
 
+## 📱 Showcase
+
+| Books | Movies | TV Series |
+|:---:|:---:|:---:|
+| <img src="docs/books.png" width="250"> | <img src="docs/movies.png" width="250"> | <img src="docs/tv_series.png" width="250"> |
+
+| Demo Video |
+|:---:|
+| <img src="docs/movies_series.gif" width="250"> |
+
 ## 🛠 Tech Stack
 
 *   **SwiftUI**: UI Framework (MVVM Pattern).

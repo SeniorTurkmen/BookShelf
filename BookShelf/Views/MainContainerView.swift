@@ -7,7 +7,7 @@ struct MainContainerView: View {
         TabView(selection: $selectedTab) {
             BookDashboardView()
                 .tabItem {
-                    Label("Home", systemImage: "house.fill")
+                    Label("Books", systemImage: "book.fill")
                 }
                 .tag(0)
             
