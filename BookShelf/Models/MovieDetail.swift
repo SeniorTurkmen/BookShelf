@@ -68,12 +68,23 @@ struct Video: Identifiable, Codable, Equatable {
         guard site == "YouTube", let key = key else { return nil }
         return URL(string: "https://www.youtube.com/watch?v=\(key)")
     }
+    
+    var thumbnailURL: URL? {
+        guard site == "YouTube", let key = key else { return nil }
+        return URL(string: "https://img.youtube.com/vi/\(key)/mqdefault.jpg")
+    }
+    
+    var embedURL: URL? {
+        guard site == "YouTube", let key = key else { return nil }
+        return URL(string: "https://www.youtube.com/embed/\(key)?autoplay=1")
+    }
 }
 
 struct ImageResponse: Codable, Equatable {
     let backdrops: [ImageInfo]?
     let posters: [ImageInfo]?
     let logos: [ImageInfo]?
+    let stills: [ImageInfo]?
 }
 
 struct ImageInfo: Codable, Equatable {

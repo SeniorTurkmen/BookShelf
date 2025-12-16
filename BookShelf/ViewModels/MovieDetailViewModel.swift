@@ -42,7 +42,6 @@ class MovieDetailViewModel {
         guard let movie = movieDetail, let id = movie.id else { return }
         Task {
             do {
-                print(movie)
                 try await repository.updateMovieUserMeta(movie, for: String(id))
             } catch {
                 print("Failed to save changes: \(error)")

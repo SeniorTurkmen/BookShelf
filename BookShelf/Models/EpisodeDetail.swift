@@ -13,6 +13,10 @@ struct EpisodeDetail: Codable, Identifiable, Equatable {
     let voteAverage: Double?
     let voteCount: Int?
     
+    // Nested Responses
+    let videos: VideoResponse?
+    let images: ImageResponse?
+    
     // Additional fields often in detailed response
     let guestStars: [CastMember]?
     let crew: [CrewMember]?
@@ -35,6 +39,7 @@ struct EpisodeDetail: Codable, Identifiable, Equatable {
         case voteAverage = "vote_average"
         case voteCount = "vote_count"
         case guestStars = "guest_stars"
+        case videos, images
         case crew
     }
 }

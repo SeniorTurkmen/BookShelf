@@ -5,6 +5,7 @@ struct MovieDetailView: View {
     @State private var viewModel = MovieDetailViewModel()
     @Environment(\.dismiss) private var dismiss
     @Environment(LoaderManager.self) var loaderManager
+    @State private var selectedVideo: Video?
 
     var body: some View {
         ZStack {
@@ -178,6 +179,105 @@ struct MovieDetailView: View {
                             .padding()
                             .glassCard()
                         }
+                        
+                        // MARK: Media Gallery
+                        if let backdrops = movie.images?.backdrops, !backdrops.isEmpty {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("Gallery")
+                                    .font(.headline)
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal)
+                                    .padding(.top, 12)
+
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    LazyHStack(spacing: 16) {
+                                        ForEach(backdrops.prefix(10), id: \.filePath) { imageInfo in
+                                            AsyncImage(url: imageInfo.url) { phase in
+                                                if let image = phase.image {
+                                                    image
+                                                        .resizable()
+                                                        .aspectRatio(contentMode: .fill)
+                                                } else {
+                                                    ZStack {
+                                                        Rectangle().fill(.ultraThinMaterial)
+                                                        ProgressView()
+                                                    }
+                                                }
+                                            }
+                                            .frame(height: 250) // 16:9 Aspect Ratio
+                                            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                            .overlay(
+                                                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                                    .stroke(.white.opacity(0.1), lineWidth: 1)
+                                            )
+                                            .shadow(color: .black.opacity(0.2), radius: 8, x: 0, y: 4)
+                                        }
+                                    }
+                                    .padding(.horizontal)
+                                    .padding(.bottom, 12)
+                                }
+                            }
+                            .glassCard()
+                        }
+                        
+                        // MARK: Videos Section
+                        if let videos = movie.videos?.results, !videos.isEmpty {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("Videos")
+                                    .font(.headline)
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal)
+                                    .padding(.top, 12)
+
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    LazyHStack(spacing: 16) {
+                                        ForEach(videos) { video in
+                                            if let _ = video.embedURL { // Ensure we have a valid URL
+                                                Button {
+                                                    selectedVideo = video
+                                                } label: {
+                                                    ZStack {
+                                                        AsyncImage(url: video.thumbnailURL) { phase in
+                                                            if let image = phase.image {
+                                                                image
+                                                                    .resizable()
+                                                                    .aspectRatio(contentMode: .fill)
+                                                            } else {
+                                                                ZStack {
+                                                                    Rectangle().fill(.ultraThinMaterial)
+                                                                    if let type = video.type {
+                                                                        Text(type)
+                                                                            .font(.caption2)
+                                                                            .foregroundStyle(.white)
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                        .frame(width: 200, height: 113) // 16:9 ~ish
+                                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                                        
+                                                        // Play Icon Overlay
+                                                        Image(systemName: "play.circle.fill")
+                                                            .font(.system(size: 40))
+                                                            .foregroundStyle(.white.opacity(0.8))
+                                                            .shadow(radius: 5)
+                                                    }
+                                                    .overlay(
+                                                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                                            .stroke(.white.opacity(0.1), lineWidth: 1)
+                                                    )
+                                                    .shadow(color: .black.opacity(0.2), radius: 8, x: 0, y: 4)
+                                                }
+                                                .buttonStyle(.plain)
+                                            }
+                                        }
+                                    }
+                                    .padding(.horizontal)
+                                    .padding(.bottom, 12)
+                                }
+                            }
+                            .glassCard()
+                        }
 
                         // Recommendations
                         if let recommendations = movie.recommendations?.results,
@@ -285,15 +385,16 @@ struct MovieDetailView: View {
                 // In MovieDetailViewModel I added `await loadResource()` inside `loadMovieDetail`.
                 // But the user's Book pattern was `await loaderManager.perform { await viewModel.loadResource() }`.
                 // In BookDetailViewModel, the user separates `loadResource`.
-                // But `BookDetailView` init takes a `Book`. `MovieDetailView` takes an `ID`.
-                // `MovieDetailView` must fetch the Movie first (API) then Remote.
-                // So my ViewModel `loadMovieDetail` handles both.
-                // If I want to use LoaderManager, I should wrap the whole call?
-                // `loaderManager.perform` likely handles UI loading state.
-                // I will wrap the ViewModel call.
                 await loaderManager.perform {
                      await viewModel.loadMovieDetail(id: movieId)
                 }
+            }
+        }
+        .sheet(item: $selectedVideo) { video in
+            if let key = video.key {
+                YoutubeWebView(key: key)
+                    .edgesIgnoringSafeArea(.all)
+                    .presentationDetents([.medium, .large])
             }
         }
     }
@@ -302,5 +403,6 @@ struct MovieDetailView: View {
 #Preview {
     NavigationView {
         MovieDetailView(movieId: 640146)
+            .environment(LoaderManager())
     }
 }

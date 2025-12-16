@@ -134,7 +134,7 @@ enum TMDBEndpoint {
         case .episodeDetail:
              return [
                  URLQueryItem(name: "language", value: lang),
-                 URLQueryItem(name: "append_to_response", value: "images,credits")
+                 URLQueryItem(name: "append_to_response", value: "images,credits,videos")
              ]
         }
     }
@@ -215,13 +215,14 @@ class TMDBMovieRepository: MovieRepositoryProtocol {
     }
     
     func fetchEpisodeDetail(tvId: Int, seasonNumber: Int, episodeNumber: Int) async throws -> EpisodeDetail {
-        return try await fetch(endpoint: .episodeDetail(tvId: tvId, seasonNumber: seasonNumber, episodeNumber: episodeNumber))
+        
+        let result: EpisodeDetail = try await fetch(endpoint: .episodeDetail(tvId: tvId, seasonNumber: seasonNumber, episodeNumber: episodeNumber))
+        return result
     }
     
     // MARK: - Firestore Integration
     
     func updateMovieUserMeta(_ movie: MovieDetail, for movieId: String) async throws {
-        print(movie)
         guard let userId = Auth.auth().currentUser?.uid else { return }
         try db.collection("users").document(userId).collection("movies").document(movieId).setData(from: movie, merge: true)
     }
